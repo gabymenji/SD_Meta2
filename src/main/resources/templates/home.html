@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Googol - Home</title>
+</head>
+<body>
+
+<h1>Googol</h1>
+
+<!-- Formulário de pesquisa -->
+<h2>Pesquisar</h2>
+<form action="/search" method="get">
+    <input type="text" name="q" placeholder="Escreve aqui a tua pesquisa" required>
+    <button type="submit">Pesquisar</button>
+</form>
+
+<br><br>
+
+<!-- Formulário para indexar URL -->
+<h2>Indexar URL</h2>
+<form action="/index" method="post">
+    <input type="text" name="url" placeholder="Insere uma URL para indexar" required>
+    <button type="submit">Enviar</button>
+</form>
+
+<br>
+
+<!-- Mensagem de retorno -->
+<p th:if="${msg}" th:text="${msg}"></p>
+
+</body>
+</html>

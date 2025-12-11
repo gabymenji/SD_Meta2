@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultados da Pesquisa</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        h1 { color: #333; }
+        .result {
+            padding: 12px;
+            border-bottom: 1px solid #ccc;
+            margin-bottom: 15px;
+        }
+        .result h3 { margin: 0; }
+        .url { font-size: 14px; color: green; }
+        .snippet { margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+<h1>Resultados para "<span th:text="${query}"></span>"</h1>
+
+<p th:if="${result.total == 0}">Nenhum resultado encontrado.</p>
+
+<div th:if="${result.total > 0}">
+    <p>Total encontrados: <span th:text="${result.total}"></span></p>
+
+    <div th:each="item : ${result.items}" class="result">
+        <a th:href="${item.url}" target="_blank">
+            <h3 th:text="${item.title}"></h3>
+        </a>
+        <div class="url" th:text="${item.url}"></div>
+        <div class="snippet" th:text="${item.snippet}"></div>
+    </div>
+</div>
+
+</body>
+</html>
